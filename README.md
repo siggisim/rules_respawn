@@ -47,15 +47,17 @@ preserved.
 
 See [the generated API documentation](doc/README.md) for the complete API.
 
-## Development setup
+## Installation
 
-Until the module is published, use a local override from another workspace:
+Add `rules_respawn` to your `MODULE.bazel` and pin the published GitHub
+repository:
 
 ```bzl
 bazel_dep(name = "rules_respawn", version = "0")
 
-local_path_override(
+git_override(
     module_name = "rules_respawn",
-    path = "/path/to/rules_respawn",
+    commit = "05f9c24853e396c037b965810df064f3d2f7ec5a",
+    remote = "https://github.com/siggisim/rules_respawn.git",
 )
 ```
