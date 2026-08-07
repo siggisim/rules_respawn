@@ -1,0 +1,21 @@
+name: CI
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+        bazel: [7.x, 8.x, 9.x]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test
+        env:
+          USE_BAZEL_VERSION: ${{ matrix.bazel }}
+        run: bazelisk test //...
